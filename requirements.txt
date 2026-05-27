@@ -1,0 +1,12 @@
+streamlit>=1.35.0
+groq>=0.13.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+sse-starlette>=2.0.0
+# Optional:
+# pyttsx3
+# SpeechRecognition
+# pyaudio
+# chromadb

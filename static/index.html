@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RON | J.A.R.V.I.S. Core Interface v1.0</title>
+  <meta name="description" content="RON J.A.R.V.I.S. HUD — Your personal AI companion. Online, responsive, and secure neural companion." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+  <!-- Google Fonts & Material Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="scanlines">
+
+  <!-- Background Watermark Elements -->
+  <div class="hex-grid"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOP APP BAR
+       ═══════════════════════════════════════════════════════ -->
+  <header>
+    <div class="header-left">
+      <span class="system-title" id="systemTitle">R.O.N SYSTEM v1.0</span>
+      <div class="system-status">
+        <div class="status-dot"></div>
+        <span class="status-text">ACTIVE</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="digital-clock" id="digitalClock">00:00:00</div>
+      <div class="header-icons">
+        <span class="material-symbols-outlined header-icon" title="Secure Link">vpn_lock</span>
+        <span class="material-symbols-outlined header-icon" title="Power Grid">battery_charging_full</span>
+        <span class="material-symbols-outlined header-icon" title="Telemetry Signal">signal_cellular_alt</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <!-- ═══════════════════════════════════════════════════════
+         LEFT SIDENAV (Tab Toggles)
+         ═══════════════════════════════════════════════════════ -->
+    <aside class="sidenav">
+      <div class="sidenav-icon active" id="btnTabDiagnostics" title="System Diagnostics" data-panel="diagnostics">
+        <span class="material-symbols-outlined">analytics</span>
+      </div>
+      <div class="sidenav-icon" id="btnTabSettings" title="Cognition Configuration" data-panel="settings">
+        <span class="material-symbols-outlined">psychology</span>
+      </div>
+      <div class="sidenav-icon" id="btnToggleLog" title="Toggle System Log" data-panel="logs">
+        <span class="material-symbols-outlined">terminal</span>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN WORKSPACE
+         ═══════════════════════════════════════════════════════ -->
+    <main class="workspace">
+
+      <!-- ── LEFT HUD PANEL ── -->
+      <section class="hud-panel hud-panel-left" id="panelLeft">
+        
+        <!-- Tab 1: System Diagnostics (Stats) -->
+        <div id="viewDiagnostics" class="hud-view">
+          <!-- Memory Card -->
+          <div class="hud-card" style="margin-bottom: 16px;">
+            <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+            <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+            <div class="card-title">
+              <span>MEMORY CORE</span>
+              <span id="txtMemoryVersion">v8.4.2</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="barMemory" style="width: 10%;"></div>
+            </div>
+            <div class="card-meta" id="lblMemoryAllocated">0 MEMORIES</div>
+          </div>
+
+          <!-- Messages Card -->
+          <div class="hud-card" style="margin-bottom: 16px;">
+            <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+            <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+            <div class="card-title">MESSAGE LINK</div>
+            <div class="log-mini">
+              <div class="log-item-mini">USER MESSAGES: <span class="digital-clock" id="statUserMsgs">0</span></div>
+              <div class="log-item-mini">RON MESSAGES: <span class="digital-clock" id="statRonMsgs">0</span></div>
+              <div class="log-item-mini">SATELLITE SYNC: <span style="color: var(--neon-green)">STABLE</span></div>
+            </div>
+          </div>
+
+          <!-- Active Model Card -->
+          <div class="hud-card" style="margin-bottom: 16px;">
+            <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+            <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+            <div class="card-title">NEURAL BACKEND</div>
+            <div class="log-mini">
+              <div class="log-item-mini">PROVIDER: <span id="lblStatBackend" style="color: var(--neon-cyan)">GROQ</span></div>
+              <div class="log-item-mini">ACTIVE CORE: <span id="lblStatModel" style="color: var(--neon-cyan)">-</span></div>
+              <div class="log-item-mini">LATENCY LINK: <span style="color: var(--neon-green)">12ms</span></div>
+            </div>
+          </div>
+
+          <!-- Uptime Card -->
+          <div class="hud-card">
+            <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+            <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+            <div class="card-title">SYSTEM UPTIME</div>
+            <div class="status-value" id="uptimeVal">00:00:00:00</div>
+            <div class="status-desc">SECURE SESSION ENCRYPTED</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Cognition Configuration (Settings) -->
+        <div id="viewSettings" class="hud-view" style="display: none;">
+          <div class="hud-card">
+            <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+            <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+            <div class="card-title">COGNITIVE CONFIG</div>
+            
+            <div class="settings-list">
+              <!-- Backend selector -->
+              <div class="control-group">
+                <label class="control-label" for="backendSelect">Neural Provider</label>
+                <select class="control-select" id="backendSelect">
+                  <option value="Groq">Groq (Cloud)</option>
+                  <option value="Ollama">Ollama (Local)</option>
+                </select>
+              </div>
+
+              <!-- Groq Model selection -->
+              <div class="control-group" id="groqModelGroup">
+                <label class="control-label" for="modelSelect">Active Core Model</label>
+                <select class="control-select" id="modelSelect">
+                  <option value="llama-3.3-70b-versatile">LLaMA 3.3 70B</option>
+                  <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+                  <option value="gemma2-9b-it">Gemma 2 9B</option>
+                </select>
+              </div>
+
+              <!-- Ollama Model input -->
+              <div class="control-group" id="ollamaModelGroup" style="display: none;">
+                <label class="control-label" for="ollamaModelInput">Ollama Core</label>
+                <input type="text" class="control-input" id="ollamaModelInput" value="qwen2.5:3b" placeholder="e.g. qwen2.5:3b" />
+              </div>
+
+              <!-- Temperature slider -->
+              <div class="control-group">
+                <label class="control-label" for="tempSlider">Thermal Temp</label>
+                <div class="slider-wrapper">
+                  <input type="range" class="control-slider" id="tempSlider" min="0" max="2" step="0.1" value="0.7" />
+                  <span class="slider-val" id="tempValue">0.7</span>
+                </div>
+              </div>
+
+              <!-- Context window -->
+              <div class="control-group">
+                <label class="control-label" for="contextInput">Context Tokens</label>
+                <input type="number" class="control-input" id="contextInput" min="5" max="50" value="20" />
+              </div>
+
+              <!-- Voice Toggle -->
+              <div class="control-group">
+                <div class="toggle-wrapper">
+                  <span class="control-label" style="margin-bottom:0;">Voice Output Synthesis</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="voiceToggle" />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Clear Actions -->
+              <div class="btn-action-container">
+                <button class="btn-hud-action" id="btnClearMemory">Purge Mem</button>
+                <button class="btn-hud-action" id="btnClearChat">Flush Chat</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── CENTERPIECE AI CORE VISUALIZER ── -->
+      <section class="center-core" id="centerCore">
+        <div class="visualizer-rings" id="visualizerRings">
+          <div class="ring-outer" id="ringOuter"></div>
+          <div class="ring-middle" id="ringMiddle"></div>
+          <div class="ring-inner" id="ringInner"></div>
+          <div class="ring-pulse-overlay" id="ringPulse"></div>
+          
+          <div class="core-label-wrapper">
+            <h1 class="core-title" id="coreTitle">RON</h1>
+            <p class="core-status" id="coreStatus">ONLINE</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── RIGHT HUD PANEL (CONVERSATION LOG) ── -->
+      <section class="hud-panel hud-panel-right" id="panelRight">
+        <div class="hud-card log-card-container" style="height: 100%;">
+          <div class="corner-bracket-tl"></div><div class="corner-bracket-tr"></div>
+          <div class="corner-bracket-bl"></div><div class="corner-bracket-br"></div>
+          
+          <div class="card-title">
+            <span>SECURE_COMM_LOG</span>
+            <span class="material-symbols-outlined" style="font-size: 1rem; color: var(--neon-cyan)">terminal</span>
+          </div>
+
+          <!-- Active Chat Container -->
+          <div class="chat-log-wrapper" id="chatArea">
+            <!-- Welcome message if empty -->
+            <div id="welcomeMessage" class="log-message assistant">
+              <span class="log-time">[SYSTEM INITIALIZATION]</span>
+              Welcome back, Poojit. Core diagnostics online. Voice biometrics established. Awaiting input directive.
+              
+              <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                <button class="suggestion-hud-chip" data-msg="What's something fun I can build this weekend?">🚀 weekend project ideas</button>
+                <button class="suggestion-hud-chip" data-msg="How are you feeling today, Ron?">💭 how are you?</button>
+                <button class="suggestion-hud-chip" data-msg="I'm feeling a bit stressed about exams">😤 i'm stressed</button>
+                <button class="suggestion-hud-chip" data-msg="Tell me a cool coding fact">💡 coding fact</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ambient Jittering Coordinates -->
+      <div class="hud-coords hud-coords-left">
+        SYS_LAT: <span id="telemetryLat">12</span>ms<br />
+        SYS_CPU: <span id="telemetryCpu">4.8</span>%<br />
+        NET_SYNC: <span id="telemetryNet">OK</span>
+      </div>
+      <div class="hud-coords hud-coords-right">
+        X_AXIS: <span id="posRx">0.000</span><br />
+        Y_AXIS: <span id="posRy">0.000</span><br />
+        Z_AXIS: <span id="posRz">0.000</span>
+      </div>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOTTOM CHAT INPUT BAR
+         ═══════════════════════════════════════════════════════ -->
+    <footer>
+      <div class="input-hud-box">
+        <div class="input-glow-bar">
+          <input type="text" class="hud-chat-input" id="chatInput" placeholder="TRANSMIT DIRECTIVE TO RON..." autocomplete="off" />
+          
+          <button class="btn-hud-circle btn-mic-pulse" id="btnMic" title="Voice Input Link" aria-label="Microphone">
+            <span class="material-symbols-outlined" style="font-size: 1.25rem" id="micIcon">mic</span>
+          </button>
+          
+          <button class="btn-hud-circle" id="btnSend" title="Transmit Packet" aria-label="Send">
+            <span class="material-symbols-outlined" style="font-size: 1.25rem">send</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="system-details-footer">
+        <span>LINK: SECURE AES-256</span>
+        <span>STABILITY: 99.98%</span>
+        <span>CORE TEMP: 32°C</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
